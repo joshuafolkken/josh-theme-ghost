@@ -6,8 +6,8 @@ import {
 	type ThemeLayout,
 	type ThemeState,
 } from '@joshuafolkken/kit/theme'
-import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
-import { run_board_theme_ghost_ring } from './run-board-theme-ghost-ring.ts'
+import { data } from './data'
+import { ring } from './ring'
 
 // The ghost theme's panel. Idle: the link, the barrier and a drifting sync reading on the left; on
 // the right a ring of text traveling round an ellipse with a small net graph inside it, and now and
@@ -29,8 +29,8 @@ const {
 	set_cell,
 	ticks_of,
 } = run_board_theme_addon_api
-const { DIVE, GRAPH, HEX_DIGITS, INKS, RING, RIPPLE, STATUS } = run_board_theme_ghost_data
-const { letter_count, turns_to_move } = run_board_theme_ghost_ring
+const { DIVE, GRAPH, HEX_DIGITS, INKS, RING, RIPPLE, STATUS } = data
+const { letter_count, turns_to_move } = ring
 
 // How far past a letter's crossing its frame is drawn, in ticks (a microsecond): the frame lands past
 // the edge however the time's fraction rounds.
@@ -88,9 +88,9 @@ function ring_next(layout: ThemeLayout, state: ThemeState): number {
 }
 
 // The ring's words round the ellipse, clockwise, as many letters as its width carries.
-function text_ring(pane: Pane, ring: TextRing): void {
+function text_ring(pane: Pane, shape: TextRing): void {
 	const letters = code_points(RING.text)
-	const count = letter_count(ring.radius)
+	const count = letter_count(shape.radius)
 
 	for (let index = 0; index < count; index++) {
 		const letter = letters[index % letters.length] ?? ' '
@@ -98,9 +98,9 @@ function text_ring(pane: Pane, ring: TextRing): void {
 
 		put_in(
 			pane,
-			ring_point(ring.center, ring.radius, index / count + ring.spin),
+			ring_point(shape.center, shape.radius, index / count + shape.spin),
 			letter,
-			ring.ink ?? own,
+			shape.ink ?? own,
 		)
 	}
 }
@@ -220,7 +220,7 @@ function panel(draw: ThemeDraw): void {
 	if (!s.busy) ripple(draw)
 }
 
-const run_board_theme_ghost_panel = {
+const panel_module = {
 	is_diving,
 	panel,
 	ring_next,
@@ -229,5 +229,5 @@ const run_board_theme_ghost_panel = {
 	text_ring,
 }
 
-export { run_board_theme_ghost_panel }
+export { panel_module as panel }
 export type { TextRing }

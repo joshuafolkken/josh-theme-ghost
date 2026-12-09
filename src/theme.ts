@@ -5,11 +5,11 @@ import {
 	type ThemeModule,
 	type ThemeState,
 } from '@joshuafolkken/kit/theme'
-import { run_board_theme_ghost_cloak } from './run-board-theme-ghost-cloak.ts'
-import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
-import { run_board_theme_ghost_intrusion } from './run-board-theme-ghost-intrusion.ts'
-import { run_board_theme_ghost_panel } from './run-board-theme-ghost-panel.ts'
-import { run_board_theme_ghost_parts } from './run-board-theme-ghost-parts.ts'
+import { cloak } from './cloak'
+import { data } from './data'
+import { intrusion as intrusion_module } from './intrusion'
+import { panel as panel_module } from './panel'
+import { parts } from './parts'
 
 // The ghost theme: a net dive in cyan and white with a little orange, echoed in color and motion
 // alone. Nothing falls in columns: its motion is a ring of text, links, and noise resolving sideways.
@@ -20,10 +20,10 @@ import { run_board_theme_ghost_parts } from './run-board-theme-ghost-parts.ts'
 // restores them block by block.
 
 const { glint_next, notice_trace, peak_flash, put_level, rule_glint } = run_board_theme_addon_api
-const { decloak, is_linking, linking } = run_board_theme_ghost_cloak
-const { INKS, RGB, theme_colors, theme_notes } = run_board_theme_ghost_data
-const { intrusion, is_intruded, scrambled_share } = run_board_theme_ghost_intrusion
-const { is_diving, panel, ring_next } = run_board_theme_ghost_panel
+const { decloak, is_linking, linking } = cloak
+const { INKS, RGB, theme_colors, theme_notes } = data
+const { intrusion, is_intruded, scrambled_share } = intrusion_module
+const { is_diving, panel, ring_next } = panel_module
 
 // Whether an event plays: the intrusion up, the graph linking, or the panel diving.
 function is_playing(state: ThemeState): boolean {
@@ -78,8 +78,8 @@ function theme(api: ThemeApi): ThemeModule {
 		colons: true,
 		notes: theme_notes,
 		colors: theme_colors,
-		opening: run_board_theme_ghost_parts.opening_of(api),
-		ending: run_board_theme_ghost_parts.ending_of(api),
+		opening: parts.opening_of(api),
+		ending: parts.ending_of(api),
 		draw: (grid, state, tick) => {
 			dive({ api, grid, s: state, tick })
 		},
@@ -95,6 +95,6 @@ function theme(api: ThemeApi): ThemeModule {
 	}
 }
 
-const run_board_theme_ghost = { theme }
+const theme_module = { theme }
 
-export { run_board_theme_ghost }
+export { theme_module as theme }

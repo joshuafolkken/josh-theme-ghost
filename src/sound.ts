@@ -73,10 +73,10 @@ const GHOST: Palette = {
 	vanish: one(0.1, hiss(500, 350, 13)),
 }
 
-const run_board_theme_ghost_sound = {
+const sound = {
 	GHOST,
 	GHOST_END,
 	GHOST_LETTER,
 }
 
-export { run_board_theme_ghost_sound }
+export { sound }

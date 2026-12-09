@@ -5,8 +5,8 @@ import {
 	type ThemeDraw,
 	type ThemeState,
 } from '@joshuafolkken/kit/theme'
-import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
-import { run_board_theme_ghost_panel } from './run-board-theme-ghost-panel.ts'
+import { data } from './data'
+import { panel } from './panel'
 
 // The ghost theme's NOTICE: an intrusion. Over the build the ring of text grows out of the panel to
 // take the area and blocks of the area scramble into glyph noise; at the peak the ring flashes white;
@@ -15,8 +15,8 @@ import { run_board_theme_ghost_panel } from './run-board-theme-ghost-panel.ts'
 
 const { PAIR, active, area_pane, eased, hash, pick, put_in, restyle, share_of, typed_share } =
 	run_board_theme_addon_api
-const { INKS, INTRUSION, RING, STATUS } = run_board_theme_ghost_data
-const { spin_of, status_block, text_ring } = run_board_theme_ghost_panel
+const { INKS, INTRUSION, RING, STATUS } = data
+const { spin_of, status_block, text_ring } = panel
 
 const NOISE_INKS: ReadonlyArray<string> = [INKS.DIM, INKS.DIM, INKS.CYAN]
 
@@ -155,6 +155,6 @@ function intrusion(draw: ThemeDraw): void {
 	header_bar(draw)
 }
 
-const run_board_theme_ghost_intrusion = { intrusion, is_intruded, scrambled_share }
+const intrusion_module = { intrusion, is_intruded, scrambled_share }
 
-export { run_board_theme_ghost_intrusion }
+export { intrusion_module as intrusion }

@@ -5,7 +5,7 @@ import {
 	type ThemeDraw,
 	type ThemeState,
 } from '@joshuafolkken/kit/theme'
-import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
+import { data } from './data'
 
 // The ghost theme's ROW: the new lane decloaks — where its text has not typed yet the row shimmers
 // as dim noise, which the typing resolves left to right into the lane's own text; over the data
@@ -26,7 +26,7 @@ const {
 	set_cell,
 	typed_share,
 } = run_board_theme_addon_api
-const { CLOAK, INKS } = run_board_theme_ghost_data
+const { CLOAK, INKS } = data
 
 function is_linking(state: ThemeState): boolean {
 	return active(state.row, CLOAK.tail + LINGER)
@@ -106,6 +106,6 @@ function linking(draw: ThemeDraw): void {
 	put_in(pane, { x: CLOAK.label_x, y: 0 }, label, s.row.is_typing ? blink_ink(tick) : INKS.WHITE)
 }
 
-const run_board_theme_ghost_cloak = { decloak, is_linking, linking }
+const cloak = { decloak, is_linking, linking }
 
-export { run_board_theme_ghost_cloak }
+export { cloak }

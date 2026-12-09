@@ -200,7 +200,7 @@ const theme_notes: Partial<Record<EventKey, string>> = {
 	i: 'a ring of text travels round an ellipse · a net graph pulses inside it · now and then a patch ripples',
 }
 
-const run_board_theme_ghost_data = {
+const data = {
 	ASSEMBLE,
 	CLOAK,
 	DIVE,
@@ -217,4 +217,4 @@ const run_board_theme_ghost_data = {
 	theme_notes,
 }
 
-export { run_board_theme_ghost_data }
+export { data }

@@ -6,7 +6,7 @@ import {
 	type ThemeDraw,
 	type ThemePart,
 } from '@joshuafolkken/kit/theme'
-import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
+import { data } from './data'
 
 // The ghost theme's opening and ending. Opening: the board assembles from digits — every cell a
 // flickering digit until a wave running left to right, top to bottom, resolves it to its own
@@ -15,7 +15,7 @@ import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
 
 const { BLANK, digit, fg, hash, is_drawn, mixed, pick, set_cell, share_of } =
 	run_board_theme_addon_api
-const { ASSEMBLE, DRIFT, INKS, RGB } = run_board_theme_ghost_data
+const { ASSEMBLE, DRIFT, INKS, RGB } = data
 
 // The tick the wave reaches a cell: mostly by its row, a little by its column.
 function resolve_tick(draw: ThemeDraw, at: Point): number {
@@ -120,6 +120,6 @@ function ending_of(api: ThemeApi): ThemePart {
 	}
 }
 
-const run_board_theme_ghost_parts = { ending_of, opening_of, resolve_tick }
+const parts = { ending_of, opening_of, resolve_tick }
 
-export { run_board_theme_ghost_parts }
+export { parts }

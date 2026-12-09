@@ -2,7 +2,7 @@ import {
 	run_board_theme_addon_api,
 	type Point,
 } from '@joshuafolkken/kit/theme'
-import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
+import { data } from './data'
 
 // When the ghost theme's ring of text next moves a letter to another cell. A letter at turn `t` sits at
 // the rounded point (x + sin(t) radius.x, y - cos(t) radius.y) (`run_board_theme_draw.ring_point`): its
@@ -12,7 +12,7 @@ import { run_board_theme_ghost_data } from './run-board-theme-ghost-data.ts'
 
 const { PAIR } = run_board_theme_addon_api
 
-const { RING } = run_board_theme_ghost_data
+const { RING } = data
 
 const HALF = 0.5
 const TURN = Math.PI * PAIR
@@ -63,6 +63,6 @@ function turns_to_move(center: Point, radius: Point, spin: number): number {
 	return Math.min(gap, ...ahead)
 }
 
-const run_board_theme_ghost_ring = { letter_count, turns_to_move }
+const ring = { letter_count, turns_to_move }
 
-export { run_board_theme_ghost_ring }
+export { ring }
