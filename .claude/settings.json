@@ -1,0 +1,13 @@
+{
+	"extraKnownMarketplaces": {
+		"kit": {
+			"source": {
+				"source": "directory",
+				"path": "./node_modules/@joshuafolkken/kit"
+			}
+		}
+	},
+	"enabledPlugins": {
+		"josh-theme@kit": true
+	}
+}
