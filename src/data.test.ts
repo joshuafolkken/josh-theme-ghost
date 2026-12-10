@@ -3,8 +3,7 @@ import { data } from './data'
 
 // joshuafolkken/kit#9096: the ghost theme's tables — the invariants its parts rely on.
 
-const { ASSEMBLE, CLOAK, DRIFT, GRAPH, HEX_DIGITS, INKS, INTRUSION, RGB, RING } =
-	data
+const { ASSEMBLE, CLOAK, DRIFT, GRAPH, HEX_DIGITS, INKS, INTRUSION, RGB, RING } = data
 const { theme_colors, theme_notes } = data
 const RGB_TRIPLE = /^(?:\d{1,3});(?:\d{1,3});(?:\d{1,3})$/u
 const CHANNEL_MAX = 255

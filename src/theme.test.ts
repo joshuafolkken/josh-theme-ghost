@@ -1,7 +1,4 @@
-import {
-	run_board_theme_addon_testing,
-	type DemoKey,
-} from '@joshuafolkken/kit/theme/testing'
+import { run_board_theme_addon_testing, type DemoKey } from '@joshuafolkken/kit/theme/testing'
 import { describe, expect, it } from 'vitest'
 import { data } from './data'
 import { theme as theme_module } from './theme'
