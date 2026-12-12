@@ -201,8 +201,8 @@ importers:
         specifier: ^4.7.1
         version: 4.7.1(prettier@3.10.2)(supports-color@10.2.2)
       '@joshuafolkken/kit':
-        specifier: file:../kit-packs/joshuafolkken-kit-1.3954.0.tgz
-        version: file:../kit-packs/joshuafolkken-kit-1.3954.0.tgz(815c160aa72baef85bfe00908401b8f1)
+        specifier: '>=1.4010.0'
+        version: 1.4010.0(815c160aa72baef85bfe00908401b8f1)
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2
@@ -788,9 +788,8 @@ packages:
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
 
-  '@joshuafolkken/kit@file:../kit-packs/joshuafolkken-kit-1.3954.0.tgz':
-    resolution: {integrity: sha512-lVcHWtWM0pwTIcBU6oG71ouilX9/KElZ614VXMPpEBfenpkkzm2HaXnA7rVhmTpinbsAbZLVGyjPHT32Bk1Ddw==, tarball: file:../kit-packs/joshuafolkken-kit-1.3954.0.tgz}
-    version: 1.3954.0
+  '@joshuafolkken/kit@1.4010.0':
+    resolution: {integrity: sha512-eM5ruvRdQ0YhsqH8RmmbUw6mfYOQOZpin7DzXHw/mR65VvUkcti7koMxPgljF++6TawdA3+bZO7l+r++BZ/l2A==}
     engines: {node: ^22.19.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
@@ -3061,7 +3060,7 @@ snapshots:
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
-  '@joshuafolkken/kit@file:../kit-packs/joshuafolkken-kit-1.3954.0.tgz(815c160aa72baef85bfe00908401b8f1)':
+  '@joshuafolkken/kit@1.4010.0(815c160aa72baef85bfe00908401b8f1)':
     dependencies:
       '@xterm/addon-fit': 0.11.0
       '@xterm/addon-webgl': 0.19.0
