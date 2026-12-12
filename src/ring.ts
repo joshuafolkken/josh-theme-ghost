@@ -1,7 +1,4 @@
-import {
-	run_board_theme_addon_api,
-	type Point,
-} from '@joshuafolkken/kit/theme'
+import { run_board_theme_addon_api, type Point } from '@joshuafolkken/kit/theme'
 import { data } from './data'
 
 // When the ghost theme's ring of text next moves a letter to another cell. A letter at turn `t` sits at

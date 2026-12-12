@@ -5,7 +5,7 @@ The Ghost in the Shell theme for kit's `run:board`, as an add-on package. Value 
 ## Install
 
 ```sh
-pnpm add -D josh-theme-ghost
+pnpm add -D @joshuafolkken/josh-theme-ghost
 pnpm josh run:board --theme ghost
 ```
 

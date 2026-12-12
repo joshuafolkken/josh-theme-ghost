@@ -1,8 +1,4 @@
-import {
-	run_board_theme_addon_api,
-	type Palette,
-	type Sound,
-} from '@joshuafolkken/kit/theme'
+import { run_board_theme_addon_api, type Palette, type Sound } from '@joshuafolkken/kit/theme'
 
 // The ghost board's palette: high chirps and data noise, the kind and texture of its work's sound,
 // never a melody or a figure of notes from it. Its letter and typed end are data: kit writes them out
